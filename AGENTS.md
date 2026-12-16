@@ -4,7 +4,7 @@
 
 This repository is awesome-embodied-ai (`https://github.com/0xWelt/awesome-embodied-ai`), one English list. The live site is `https://0xwelt.github.io/awesome-embodied-ai/`.
 
-The list is mainly published robot bodies (本体) and published embodied models. Key papers are added only after 0xWelt confirms them.
+The list is organized by company: one company, one file. Many embodied-intelligence companies publish several robot bodies and models, so the company is the listing unit. Each entry names the company's published robot bodies (本体) and embodied models. Key papers are added only after 0xWelt confirms them.
 
 Out of scope:
 
@@ -13,20 +13,21 @@ Out of scope:
 - Chips, NPUs, accelerators, dev boards, and edge-compute boxes.
 - Models that drive agents but are not embodied or robot models. Those stay in [awesome-agent-ecosystem](https://github.com/0xWelt/awesome-agent-ecosystem) LLMs (`contents/llms/`).
 
-Robot whole machines, including desktop companion robots and humanoids, belong in this list's Robot Bodies section, not in Awesome AI Hardware. One item, one file. Do not list the same robot or model twice.
+Robot whole machines, including desktop companion robots, humanoids, and quadrupeds from embodied-robot companies, belong in this list, not in Awesome AI Hardware. One company, one file. Do not split one company's products into separate files, and do not list the same company twice.
 
 ## Taxonomy and placement
 
-Two sections, filed directly under `contents/`. Do not add another directory level.
+One section, filed directly under `contents/`. Do not add another directory level, and do not create a folder per company.
 
-- `contents/robot-bodies/` — published robot whole machines and robot platforms, including desktop companion robots, humanoids, and published research robot platforms.
-- `contents/models/` — published embodied and robot foundation models, including vision-language-action (VLA) models.
+- `contents/companies/` — embodied-intelligence and robot companies. Each file is one company.
+
+The Robot Bodies and Models distinction stays visible inside each company entry, in its description, not as folders. yaal renders an entry description as plain text, so the description uses inline labels: `Robot Bodies:` followed by the company's published robot whole machines and platforms, and `Models:` followed by its published embodied or robot foundation models, including vision-language-action (VLA) models. Omit a label when the company has no verified published item of that kind.
 
 Papers are not a section yet. Add a `contents/papers/` folder only when 0xWelt has confirmed a key paper.
 
-These section folders are the taxonomy, including a section that has no entries yet. Keep the folder and its `_meta.md`. Do not add another top-level section for an item that fits one of these. yaal ignores a directory with no entries under it, so an empty section does not appear on the site until it has an entry.
+Keep the `contents/companies/` folder and its `_meta.md`. Do not add another top-level section for a company. yaal ignores a directory with no entries under it, so an empty section does not appear on the site until it has an entry.
 
-Every folder has `_meta.md` with YAML `title:` and a short English description in the body. Put a robot whole machine or robot platform in Robot Bodies, and an embodied or robot model in Models.
+Every folder has `_meta.md` with YAML `title:` and a short English description in the body. Add a leading company when it has published robot bodies or embodied models, verified on its official site.
 
 ## Entry format
 
@@ -34,16 +35,16 @@ Create one markdown file in the matching `contents/` folder:
 
 ```markdown
 ---
-name: Product Name
+name: Company Name
 link: https://example.com
 ---
 
-Short description of the product.
+Company Name builds embodied robots. Robot Bodies: ... Models: ...
 ```
 
-Required frontmatter is `name` and `link`. Leave out a `command` field. Use the canonical product or model homepage, without UTM, referral, or affiliate parameters. The description is the markdown body. State only facts you can verify from the vendor's official page or from a dated official announcement you have actually read. The description is English, one or two sentences.
+Required frontmatter is `name` and `link`. Leave out a `command` field. Use the canonical official company homepage, without UTM, referral, or affiliate parameters. The description is the markdown body. State only facts you can verify from the company's official pages or from a dated official announcement you have actually read. The description is English. Name the company's published robot bodies and embodied models, and keep it to a few sentences.
 
-`image` is optional. When present, it is an absolute `https` URL of the product's official preview, typically the page's Open Graph image when that image is a product preview. Do not use a logo, an app icon, a slogan card, an unofficial screenshot, an ad, or a price-promotion card. Do not invent a URL, and do not commit image binaries. If no official product preview is available, omit `image`. The small card icon is derived from `link` and is not a frontmatter field.
+`image` is optional. When present, it is an absolute `https` URL of an official widescreen preview of the company's robot product, typically the official page's Open Graph image when that image is a product preview. Do not use a logo, an app icon, a slogan card, an unofficial screenshot, an ad, or a price-promotion card. Do not invent a URL, and do not commit image binaries. If no official product preview is available, omit `image`. The small card icon is derived from `link` and is not a frontmatter field.
 
 This list does not use `tags`. Do not add a tag vocabulary.
 
