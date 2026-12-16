@@ -12,7 +12,7 @@ Published robot bodies and embodied models, plus key papers confirmed by the mai
 
 > **Content structure**: entries are organized in the [`contents/`](contents/) directory — one markdown file per entry, grouped by section, with `_meta.md` files describing each folder. The live website is generated from these files by `yaal/scripts/parse-readme.js`.
 
-Embodied-intelligence and robot companies, one file per company, each naming the company's published robot bodies and embodied models. Key papers are added only after the maintainer confirms them. Robot whole machines belong here rather than in [Awesome AI Hardware](https://github.com/0xWelt/awesome-ai-hardware). AI phones, glasses, and wearables stay in that list.
+Company is one listing dimension. Each published robot body and each published embodied model is filed as its own entry. Key papers are added only after the maintainer confirms them. Robot whole machines belong here rather than in [Awesome AI Hardware](https://github.com/0xWelt/awesome-ai-hardware). AI phones, glasses, and wearables stay in that list.
 
 ## Contents
 
@@ -22,27 +22,33 @@ Embodied-intelligence and robot companies, one file per company, each naming the
 
 ## Architecture
 
-The list is organized by company: one company, one file. Each company entry names its published robot bodies — robot whole machines and robot platforms, including desktop companion robots, humanoids, and published research robot platforms — and its published embodied and robot foundation models, including vision-language-action (VLA) models. Key papers join only after the maintainer confirms them.
+Companies stay as one section. Robot Bodies and Models are separate sections with one file per published product or model. Robot Bodies use type subfolders so you can browse one product class. Every product and model carries a company `tags` slug matching `contents/companies/<slug>.md`, so after you open Robot Bodies or Models you can filter by company. Multiple tags are OR in yaal; type stays in the folder path, not as a second tag.
 
 ```mermaid
 flowchart TB
     Person["👤 Person"]
 
-    subgraph companies["🏢 Companies — one file per company"]
+    subgraph companies["🏢 Companies"]
+        C1["One file per company"]
+    end
+
+    subgraph bodies["🤖 Robot Bodies"]
         direction LR
-        subgraph bodies["🤖 Robot Bodies"]
-            direction LR
-            B1["Robot whole machines"]
-            B2["Robot platforms"]
-        end
-        subgraph models["🧠 Models"]
-            direction LR
-            M1["Embodied foundation models"]
-            M2["VLA models"]
-        end
+        H["Humanoids"]
+        Q["Quadrupeds"]
+        W["Wheeled / wheeled-legged"]
+        D["Dual-arm / manipulation"]
+        X["Dexterous hands"]
+    end
+
+    subgraph models["🧠 Models"]
+        M1["Embodied foundation models"]
+        M2["VLA and world-action models"]
     end
 
     Person --> companies
+    Person --> bodies
+    Person --> models
 ```
 
 ## Categories
@@ -51,7 +57,9 @@ flowchart TB
 
 | Category | Description | Location |
 | --- | --- | --- |
-| Companies | Embodied-intelligence and robot companies. Each entry links to the official company homepage and names the company's published robot bodies and embodied models. | [contents/companies/](contents/companies/) |
+| Companies | Embodied-intelligence and robot companies. Each entry links to the official company homepage and may summarize published robot bodies and models. | [contents/companies/](contents/companies/) |
+| Robot Bodies | Published robot whole machines and platforms, typed under humanoids, quadrupeds, wheeled and wheeled-legged, dual-arm and manipulation, and dexterous hands. | [contents/robot-bodies/](contents/robot-bodies/) |
+| Models | Published embodied and robot foundation models, including vision-language-action (VLA) models. | [contents/models/](contents/models/) |
 
 <!--lint enable table-pipe-alignment-->
 
@@ -59,20 +67,21 @@ flowchart TB
 
 Agents add entries. Category boundaries are in [AGENTS.md](AGENTS.md).
 
-Create one markdown file per company in `contents/companies/`:
+Create a markdown file in the matching `contents/` folder:
 
 ```markdown
 ---
-name: Company Name
+name: Product Name
 link: https://example.com
+tags: [unitree]
 ---
 
-Company Name builds embodied robots. Robot Bodies: ... Models: ...
+Short description of the product. Name the company.
 ```
 
-Required frontmatter is `name` and `link`. Leave out a `command` field. Use the canonical official company homepage, without UTM, referral, or affiliate parameters. An optional `image` must be an absolute `https` URL of an official widescreen preview of the company's robot product, not a logo or slogan card. Do not invent one. The description states only verified facts.
+Required frontmatter is `name` and `link`. Leave out a `command` field. Use the canonical product, model, or company homepage, without UTM, referral, or affiliate parameters. Robot Bodies and Models entries must include a company `tags` slug that matches the company filename stem. An optional `image` must be an absolute `https` URL of the product's official preview, not a logo or slogan card. Do not invent one. The description states only verified facts.
 
-In the description, label the company's published robot bodies with `Robot Bodies:` and its published embodied models with `Models:`. Add a paper only after the maintainer confirms it. The same company must not appear as two files.
+Put a company in Companies. Put a robot whole machine or platform in the matching Robot Bodies type folder. Put an embodied or robot foundation model in Models. Add a paper only after the maintainer confirms it. The same item must not appear as two files.
 
 The entry is picked up when the website builds. Prefer adding a separate file over editing an existing one — it keeps PRs small and conflict-free.
 
