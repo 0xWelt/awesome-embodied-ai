@@ -1,6 +1,7 @@
 ---
 name: AgiBot Expedition A3
 link: https://www.agibot.com.cn/products/A3
+image: https://cms-tos.agibot.com/legacy/cn/file/ueditor/php/upload/image/20260625/1782369539414062.png
 tags: [agibot]
 ---
 

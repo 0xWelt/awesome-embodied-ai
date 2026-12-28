@@ -1,6 +1,7 @@
 ---
 name: LimX Luna
 link: https://www.limxdynamics.com/en/products/luna
+image: https://limx-video-oss.limxdynamics.com/limx-website/products/luna/luna-9-3-en.png
 tags: [limx]
 ---
 
