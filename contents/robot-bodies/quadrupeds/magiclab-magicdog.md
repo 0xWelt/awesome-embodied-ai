@@ -1,6 +1,7 @@
 ---
 name: MagicDog
 link: https://www.magiclab.top/en/
+image: https://www.magiclab.top/imgs/dog/remote_control.jpg
 tags: [magiclab]
 ---
 

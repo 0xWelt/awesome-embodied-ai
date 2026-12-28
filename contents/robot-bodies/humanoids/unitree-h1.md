@@ -1,6 +1,7 @@
 ---
 name: Unitree H1
 link: https://www.unitree.com/h1
+image: https://www.unitree.com/images/d8f529209b274f2dae7bd9fe2d2f3ccc_1498x746.png
 tags: [unitree]
 ---
 

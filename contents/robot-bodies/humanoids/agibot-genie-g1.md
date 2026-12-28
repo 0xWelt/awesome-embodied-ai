@@ -1,6 +1,7 @@
 ---
 name: AgiBot Genie G1
 link: https://www.agibot.com.cn/products/G1
+image: https://cms-tos.agibot.com/legacy/cn/public/static/index/images/pro-A2D/proA2DTwo-img3.png
 tags: [agibot]
 ---
 

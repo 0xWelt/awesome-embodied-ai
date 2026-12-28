@@ -1,6 +1,7 @@
 ---
 name: AgiBot Lingxi X2
 link: https://www.agibot.com.cn/products/X2
+image: https://cms-tos.agibot.com/legacy/cn/public/static/index/images/appdown/appdown-img.png
 tags: [agibot]
 ---
 

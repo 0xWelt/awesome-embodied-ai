@@ -1,6 +1,7 @@
 ---
 name: Spirit Moz1
 link: https://www.spirit-ai.com/products
+image: https://www.spirit-ai.com/assets/developer/manual/moz/7-6.webp
 tags: [spirit-ai]
 ---
 
